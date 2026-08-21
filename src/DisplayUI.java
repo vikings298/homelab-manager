@@ -1,4 +1,8 @@
+import java.util.Scanner;
+
 public class DisplayUI{
+
+    static Scanner scanner = new Scanner(System.in);
 
     //Display screen for main menu
     public static void displayMainMenu(){
@@ -9,24 +13,26 @@ public class DisplayUI{
         System.out.println("4: Exit");
     }
 
-    //Display screen for Add Device
-    public static void displayAddDevice(){
-        System.out.println("Device name: ");
-        System.out.println("Desc: ");
-    }
 
     //Display screen for View Device
-        public static void displayViewDevice(){
-        
-            String deviceName = "";
-            String deviceDesc = "";
-            System.out.println("Device name: " + deviceName);
-            System.out.println("Desc: " + deviceDesc);
-    }
+    // public static void displayViewDevice(){
+    //     System.out.println("Device name: " + deviceName);
+    //     System.out.println("Desc: " + deviceDesc);
+    // }
 
     //Display screen for Delete Device
-    public static void displayDeleteDevice(){
+    public static String displayDeleteDevice(){
+        System.out.println("Delete a device? (Enter 'y' to continue)");
+        String choice = scanner.nextLine().trim();
         System.out.println("Enter the device ID to delete: ");
+        return choice;
+    }
+
+    //Displays and prompts user to add a device
+    public static String AddDeviceScreen(){
+        System.out.println("Enter a new device? (Enter 'y' to continue)");
+        String choice = scanner.nextLine().trim();
+        return choice;
     }
 
 

@@ -3,6 +3,8 @@ import java.util.Scanner;
 
 public class App {
     static boolean exit = false;
+    static DeviceManager deviceManager = new DeviceManager();
+    static String choice = "";
     public static void main(String[] args) throws Exception {
         int selection = 0;
 
@@ -10,6 +12,7 @@ public class App {
             while (selection != 4){
                 selection = MainMenu(); 
                 NavigateScreen(selection);
+                deviceManager.viewDevice();
             }
         }
     }
@@ -36,13 +39,17 @@ public class App {
     
         exit = true;
         return selection;
-}
+    }
 
+
+
+
+    //Handles screen navigation based on user input
     public static void NavigateScreen(int selection){
 
         switch(selection){
             case 1:
-                DisplayUI.displayAddDevice();
+                AddDevices();
                 break;
             
             case 2:
@@ -53,6 +60,22 @@ public class App {
                 DisplayUI.displayDeleteDevice();
                 break;
         }
+
+    }
+
+
+    public static void AddDevices(){
+        choice = DisplayUI.AddDeviceScreen();
+        if (choice.equalsIgnoreCase("y")){
+            Device device = new Device();
+            deviceManager.addDevice(device);
+        }
+
+    }
+
+    public static void DisplayDevice(){
+        
+
     }
 
 
